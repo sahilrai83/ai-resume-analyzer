@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>System statistics</h1>
+<table class="table">{% for label, value in stats %}<tr><th>{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}</table>{% endblock %}

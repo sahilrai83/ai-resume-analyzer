@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Job matches</h1>
+<p>Scores measure how similar your resume text is to each job description. They are not a chance of being hired.</p>
+<form method="post" action="{% url 'refresh' resume.pk %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm">Update matches</button></form>
+{% for row in rows %}<h2>{{ row.match.job }}</h2>
+<p><span class="score">{{ row.match.similarity_score|floatformat:1 }}%</span> text similarity. {{ row.match.job.location }} {{ row.match.job.experience }}</p>
+<p>{{ row.match.job.description }}</p>
+<p>You have: {% for s in row.have %}<span class="have">{{ s }}</span>{% empty %}none of the listed skills yet{% endfor %}</p>
+<p>To learn: {% for s in row.missing %}<span class="missing">{{ s }}</span>{% empty %}nothing from this list{% endfor %}</p>
+{% empty %}<p>No jobs have been added yet.</p>{% endfor %}
+{% endblock %}

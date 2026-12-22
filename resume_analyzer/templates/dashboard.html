@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<h1>Your dashboard</h1>
+{% if latest %}
+<p><strong>{{ resumes|length }}</strong> resume(s) uploaded. <strong>{{ skill_count }}</strong> skills found in the latest one.</p>
+<h2>Top job matches</h2>
+<table class="table">{% for m in matches %}<tr><td>{{ m.job }}</td><td class="text-end">{{ m.similarity_score|floatformat:1 }}%</td></tr>{% empty %}<tr><td>No jobs yet.</td></tr>{% endfor %}</table>
+<a href="{% url 'recommendations' latest.pk %}">See all matches and missing skills</a>
+<h2>Skills by category</h2><canvas id="skills" height="120"></canvas>
+<h2>Analysis history</h2>
+<table class="table">{% for r in resumes %}<tr><td><a href="{% url 'analysis' r.pk %}">{{ r.original_name }}</a></td>
+<td>{{ r.uploaded_at|date:"d M Y, H:i" }}</td><td class="text-end">
+<form method="post" action="{% url 'delete' r.pk %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% endfor %}</table>
+{% else %}<p>Upload your resume to see your skills and matching jobs.</p><a class="btn btn-primary" href="{% url 'upload' %}">Upload resume</a>{% endif %}
+{% endblock %}
+{% block scripts %}{% if latest %}{{ chart|json_script:"chart-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const d = JSON.parse(document.getElementById("chart-data").textContent);
+new Chart(document.getElementById("skills"), {type: "bar",
+  data: {labels: d.labels, datasets: [{label: "Skills", data: d.values, backgroundColor: "#17263d"}]},
+  options: {plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}});
+</script>{% endif %}{% endblock %}

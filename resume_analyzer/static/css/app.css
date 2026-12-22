@@ -1,0 +1,11 @@
+:root{--ink:#17263d;--paper:#fff;--desk:#e9edf2;--marker:#ffe45c;--pen:#b4232f}
+body{background:var(--desk);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:1.05rem}
+h1,h2,h3,.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:700}
+h1{font-size:2rem}h2{font-size:1.3rem;margin-top:1.75rem}
+.topbar{background:var(--ink)}.topbar a,.topbar button{color:#fff;text-decoration:none}
+.sheet{background:var(--paper);max-width:860px;margin:2rem auto;padding:2.5rem;border:1px solid #cfd6df}
+.have{background:linear-gradient(transparent 35%,var(--marker) 35%);padding:0 .25rem;margin-right:.6rem;display:inline-block}
+.missing{color:var(--pen);border-bottom:2px dashed var(--pen);margin-right:.6rem;display:inline-block}
+.btn-primary{--bs-btn-bg:var(--ink);--bs-btn-border-color:var(--ink);--bs-btn-hover-bg:#2c4268}
+.score{font-size:1.5rem;font-weight:700}.pre{white-space:pre-line}
+@media(max-width:600px){.sheet{margin:0;padding:1.25rem;border:0}}

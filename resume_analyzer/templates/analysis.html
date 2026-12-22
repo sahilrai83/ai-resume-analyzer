@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h1>Analysis of {{ resume.original_name }}</h1>
+<a class="btn btn-primary" href="{% url 'recommendations' resume.pk %}">View job matches</a>
+{% regroup skills|dictsort:"category" by get_category_display as groups %}
+<h2>Skills found</h2>
+{% for g in groups %}<p><strong>{{ g.grouper }}:</strong> {% for s in g.list %}<span class="have">{{ s }}</span>{% endfor %}</p>
+{% empty %}<p>No listed skills were found.</p>{% endfor %}
+<h2>Education</h2><p class="pre">{{ resume.analysis.education|default:"No education section detected." }}</p>
+<h2>Experience</h2><p class="pre">{{ resume.analysis.experience|default:"No experience section detected." }}</p>
+<h2>Frequent keywords</h2><p>{{ resume.analysis.keywords|join:", " }}</p>
+<h2>Suggestions</h2><ul>{% for t in resume.analysis.suggestions %}<li>{{ t }}</li>{% empty %}<li>No basic problems found.</li>{% endfor %}</ul>
+<p>Word count: {{ resume.analysis.word_count }}</p>
+<details><summary>Extracted text</summary><p class="pre">{{ resume.extracted_text }}</p></details>
+{% endblock %}
